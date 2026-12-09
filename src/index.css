@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f4f7ff;
+  background: #0b1224;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --muted: #929db7;
+  --line: rgba(176, 194, 230, .13);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #0b1224; }
+button, input { font: inherit; }
+.page-shell { position: relative; overflow: hidden; min-height: 100vh; padding: 0 7.5% 28px; background: radial-gradient(ellipse at 50% 0%, #182849 0%, #0b1224 52%, #090f1e 100%); }
+.ambient { position: absolute; pointer-events: none; border-radius: 50%; filter: blur(90px); opacity: .15; }
+.ambient-one { width: 300px; height: 300px; background: #347de6; top: 210px; left: -190px; }
+.ambient-two { width: 260px; height: 260px; background: #8c55d9; top: 480px; right: -160px; }
+.topbar { max-width: 1080px; height: 82px; margin: auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+.brand { display: flex; gap: 10px; align-items: center; color: #f5f7ff; text-decoration: none; font: 700 22px 'Space Grotesk', sans-serif; letter-spacing: -.8px; }
+.brand-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #8eb8ff; background: rgba(80, 142, 245, .15); }
+.brand-dot { color: #72a8ff; }
+.live-label, .updated-pill { display: flex; align-items: center; gap: 8px; color: #aab6ce; font-size: 10px; letter-spacing: 1.5px; font-weight: 700; }
+.live-dot { display: inline-block; width: 7px; height: 7px; background: #53d6a0; border-radius: 50%; box-shadow: 0 0 12px #53d6a0; }
+.hero { max-width: 680px; margin: 66px auto 48px; text-align: center; position: relative; z-index: 1; }
+.eyebrow, .section-kicker { color: #7faeff; font-size: 10px; font-weight: 700; letter-spacing: 2.2px; margin: 0 0 14px; }
+h1 { font: 600 clamp(34px, 5vw, 54px)/1.12 'Space Grotesk', sans-serif; letter-spacing: -2px; margin: 0; }
+h1 span { color: #83b3ff; }
+.subtitle { color: var(--muted); margin: 14px 0 27px; font-size: 15px; }
+.search-form { display: flex; align-items: center; max-width: 540px; margin: auto; height: 60px; padding: 6px 7px 6px 18px; border: 1px solid rgba(161, 188, 235, .2); border-radius: 15px; background: rgba(21, 34, 59, .86); box-shadow: 0 14px 45px rgba(0,0,0,.18); }
+.search-pin { color: #8096b8; flex: none; }
+.search-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #f6f8ff; padding: 0 13px; font-size: 14px; }
+.search-form input::placeholder { color: #73819d; }
+.search-form button { border: 0; border-radius: 10px; height: 46px; padding: 0 19px; display: flex; align-items: center; gap: 8px; color: #071326; background: #8bb8ff; font-weight: 700; cursor: pointer; transition: .2s; }
+.search-form button:hover { background: #b0ceff; transform: translateY(-1px); }
+.search-form button:disabled { opacity: .65; cursor: wait; }
+.status-message { display: flex; justify-content: center; align-items: center; gap: 9px; color: #a9c8ff; margin-top: 20px; font-size: 13px; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-message { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 18px auto 0; max-width: 600px; padding: 13px 15px; color: #ffb9b9; background: rgba(180, 55, 70, .13); border: 1px solid rgba(255, 120, 130, .2); border-radius: 12px; font-size: 12px; text-align: left; }
+.error-message svg { flex: none; }
+.retry-button { margin-left: auto; display: flex; align-items: center; gap: 5px; border: 0; background: transparent; color: #ffd0d0; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.weather-content { max-width: 850px; margin: auto; position: relative; z-index: 1; }
+.location-line { display: flex; justify-content: space-between; align-items: end; margin-bottom: 17px; }
+.location-line h2 { margin: 0; font: 600 26px 'Space Grotesk', sans-serif; letter-spacing: -.6px; }
+.section-kicker { margin-bottom: 6px; font-size: 9px; }
+.country { color: #8d9bb6; font-size: 18px; }
+.updated-pill { letter-spacing: .4px; font-size: 11px; padding: 8px 12px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); margin-bottom: 3px; }
+.main-card { padding: 26px 31px 17px; border-radius: 20px; border: 1px solid rgba(169, 194, 237, .18); background: linear-gradient(115deg, rgba(39, 65, 105, .72), rgba(24, 39, 68, .72)); box-shadow: 0 20px 55px rgba(0,0,0,.16); }
+.main-weather { display: flex; justify-content: space-between; align-items: center; min-height: 170px; }
+.weather-description { text-transform: capitalize; color: #b7c7e4; margin: 0 0 1px; font-size: 15px; }
+.temperature { font: 500 88px/.98 'Space Grotesk', sans-serif; letter-spacing: -7px; }
+.temperature span { color: #a5c8ff; font-size: 55px; vertical-align: top; margin-left: 3px; }
+.feels-like { color: #9babc6; font-size: 12px; margin: 9px 0 0; }
+.weather-icon { width: 170px; height: 150px; object-fit: contain; filter: drop-shadow(0 9px 17px rgba(0,0,0,.2)); }
+.main-card-footer { border-top: 1px solid rgba(185, 205, 239, .14); padding-top: 14px; display: flex; align-items: center; gap: 14px; color: #aabbd7; font-size: 11px; }
+.main-card-footer span { display: flex; align-items: center; gap: 6px; }
+.main-card-footer svg { color: #8db8ff; }
+.footer-divider { height: 13px; width: 1px; background: var(--line); }
+.details-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: 14px; }
+.detail-card { position: relative; min-height: 145px; padding: 17px 16px 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(19, 31, 54, .76); }
+.detail-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; margin-bottom: 13px; }
+.humidity { color: #6bc8ff; background: rgba(61, 170, 235, .13); }
+.wind { color: #a9a0ff; background: rgba(135, 116, 255, .13); }
+.sunrise { color: #ffc875; background: rgba(255, 177, 70, .13); }
+.sunset { color: #ff9b9b; background: rgba(255, 112, 125, .13); }
+.detail-card p { color: #8190aa; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; margin: 0 0 5px; }
+.detail-card strong { font: 600 25px 'Space Grotesk', sans-serif; color: #f0f4ff; white-space: nowrap; }
+.detail-card strong small { font: 500 13px 'DM Sans', sans-serif; color: #9eacc5; }
+.detail-card .time-value { font-size: 21px; }
+.detail-note { display: block; color: #71809c; font-size: 10px; margin-top: 5px; }
+.source-note { text-align: center; color: #64738e; font-size: 10px; margin: 18px 0 0; }
+.empty-state { text-align: center; color: #8192b0; padding: 40px 0 80px; }
+.empty-state svg { color: #6e9ee7; }
+.empty-state p { font-size: 13px; }
+.footer { max-width: 1080px; margin: 72px auto 0; border-top: 1px solid var(--line); padding-top: 19px; display: flex; justify-content: space-between; color: #64718a; font-size: 10px; position: relative; z-index: 1; }
+.heart { color: #ff8f9b; }
+@media (max-width: 700px) {
+  .page-shell { padding: 0 5% 22px; }
+  .topbar { height: 70px; }
+  .hero { margin: 52px auto 38px; }
+  h1 { letter-spacing: -1.5px; }
+  .details-grid { grid-template-columns: repeat(2, 1fr); }
+  .detail-card { min-height: 137px; }
+  .main-card { padding: 21px 22px 16px; }
+  .weather-icon { width: 135px; height: 130px; }
+  .temperature { font-size: 76px; }
+  .footer { margin-top: 50px; }
+}
+@media (max-width: 420px) {
+  .live-label { font-size: 8px; letter-spacing: 1px; }
+  .search-form { height: 56px; padding-left: 12px; }
+  .search-form input { font-size: 12px; padding: 0 8px; }
+  .search-form button { padding: 0 12px; }
+  .search-form button span { display: none; }
+  .main-weather { min-height: 145px; }
+  .weather-icon { width: 112px; height: 112px; }
+  .temperature { font-size: 67px; }
+  .temperature span { font-size: 43px; }
+  .detail-card { padding: 14px 12px; }
+  .detail-card strong { font-size: 22px; }
+  .detail-card .time-value { font-size: 19px; }
+  .error-message { align-items: flex-start; }
+}
